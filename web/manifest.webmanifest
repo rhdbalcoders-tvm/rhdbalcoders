@@ -1,0 +1,9 @@
+{
+  "name": "RHDB Prescription Verification",
+  "short_name": "RHDB",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f5",
+  "theme_color": "#15803d",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
