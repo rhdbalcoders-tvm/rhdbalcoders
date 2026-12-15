@@ -6,6 +6,7 @@ import * as doctor from './views/doctor.js';
 import * as patients from './views/patients.js';
 import * as admin from './views/admin.js';
 import * as patient from './views/patient.js';
+import { guide } from './views/guide.js';
 
 const app = document.getElementById('app');
 export const ctx = { session: null, profile: null };
@@ -22,6 +23,7 @@ const ROUTES = {
   users:         ['Users & roles',      'ti-user-cog',         ['admin'],               admin.users],
   card:          ['My health card',     'ti-id',               ['patient'],             patient.card],
   'patient-rx':  ['My prescriptions',   'ti-file-text',        ['patient'],             patient.prescriptions],
+  guide:         ['How it works',       'ti-help-circle',      ['admin', 'pharmacist', 'doctor', 'patient'], guide],
 };
 const HOME = { admin: 'dashboard', pharmacist: 'dashboard', doctor: 'my-rx', patient: 'card' };
 

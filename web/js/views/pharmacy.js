@@ -12,7 +12,7 @@ const VERIFY_LABEL = { card: 'Health ID card', card_finger: 'Card + fingerprint'
 let nextLookup = '';   // set when another page sends the pharmacist to Verify & dispense
 
 // ---------------- dashboard ----------------
-export async function dashboard(el) {
+export async function dashboard(el, ctx) {
   el.innerHTML = loading();
   const since = todayISO() + 'T00:00:00';
   const [issued, dispToday, refused, pending, recent, activity] = await Promise.all([
@@ -26,10 +26,31 @@ export async function dashboard(el) {
   const err = [issued, dispToday, refused, pending, recent, activity].find(r => r.error);
   if (err) throw err.error;
   const value = (dispToday.data || []).reduce((s, d) => s + Number(d.total), 0);
+  let setup = '';
+  if (ctx?.profile?.role === 'admin') {
+    const [docs, pharms, anyRx, anyDisp] = await Promise.all([
+      sb.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'doctor'),
+      sb.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'pharmacist').not('pharmacy_id', 'is', null),
+      sb.from('prescriptions').select('id', { count: 'exact', head: true }),
+      sb.from('dispenses').select('id', { count: 'exact', head: true }),
+    ]);
+    const steps = [
+      [docs.count > 0, 'Add a doctor', 'users', `${docs.count || 0} doctor${docs.count === 1 ? '' : 's'}`],
+      [pharms.count > 0, 'Add a pharmacist', 'users', `${pharms.count || 0} with a pharmacy`],
+      [anyRx.count > 0, 'First prescription', 'guide', anyRx.count ? `${anyRx.count} written` : 'Doctor writes one'],
+      [anyDisp.count > 0, 'First dispense', 'dispense', anyDisp.count ? `${anyDisp.count} done` : 'Pharmacist dispenses'],
+    ];
+    if (steps.some(x => !x[0])) setup = `<div class="card pad" style="margin-bottom:18px">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><b>Getting started</b>
+        <a class="btn sm" href="#guide"><i class="ti ti-help-circle"></i>How it works</a></div>
+      <div class="setup">${steps.map(([ok, t, r, n]) => `<a href="#${r}" class="${ok ? 'done' : ''}">
+        <i class="ti ${ok ? 'ti-circle-check' : 'ti-circle-dashed'}"></i><div><b>${esc(t)}</b><small>${esc(n)}</small></div></a>`).join('')}</div></div>`;
+  }
 
   el.innerHTML = `
     <div class="head"><div><h1>Dashboard</h1><p class="sub">Prescription queue and today's dispensing activity</p></div>
       <a class="btn p" href="#dispense"><i class="ti ti-shield-check"></i>Verify & dispense</a></div>
+    ${setup}
     <div class="stats">
       ${stat('Waiting to be dispensed', issued.count, 'ti-file-text', 'var(--as)', 'var(--a)', 'Issued prescriptions')}
       ${stat('Dispensed today', dispToday.count, 'ti-package', 'var(--gs)', 'var(--g)', inr(value) + ' total')}

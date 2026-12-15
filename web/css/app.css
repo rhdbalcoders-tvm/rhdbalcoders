@@ -1,13 +1,13 @@
 /* Pharmacy console: white cards on a soft grey ground, pharmacy green lead, status pastels.
    Inter for UI, JetBrains Mono for IDs and tokens. Sidebar + content; stacks under 860px. */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f5f6f5,#0e1311);--card:light-dark(#fff,#151c19);--ink:light-dark(#111827,#e6ebe8);
-  --mut:light-dark(#6b7280,#94a19a);--line:light-dark(#e6e8e7,#24302a);--soft:light-dark(#f8faf9,#1a2320);
-  --g:light-dark(#15803d,#22c55e);--gs:light-dark(#e9f7ef,#123222);--gi:light-dark(#fff,#05170c);
-  --r:light-dark(#dc2626,#f87171);--rs:light-dark(#fef2f2,#3a1515);
-  --a:light-dark(#c2410c,#fdba74);--as:light-dark(#fff7ed,#3a2410);
-  --bl:light-dark(#1d4ed8,#93c5fd);--bls:light-dark(#eff6ff,#122340);
-  --pu:light-dark(#7c3aed,#c4b5fd);--pus:light-dark(#f5f3ff,#25183f)}
+/* Clinical light theme: white cards on a cool off-white ground, hospital teal lead, soft status tints. */
+:root{color-scheme:light;
+  --bg:#f3f7f9;--card:#ffffff;--ink:#0f2a36;--mut:#5b6f7a;--line:#dde7ec;--soft:#f6fafb;
+  --g:#0f766e;--gs:#e0f2ef;--gi:#ffffff;
+  --r:#c62828;--rs:#fdecec;
+  --a:#b45309;--as:#fff4e5;
+  --bl:#1d63b8;--bls:#e8f1fb;
+  --pu:#6d3fc0;--pus:#f2edfb}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px}
@@ -153,3 +153,23 @@ td small{display:block;color:var(--mut);font-size:12.5px}
 .medrow{display:grid;grid-template-columns:minmax(0,2fr) 90px minmax(0,1fr) 90px 40px;gap:8px;align-items:end;margin-bottom:8px}
 .medrow .field{margin:0}
 @media(max-width:700px){.medrow{grid-template-columns:1fr 1fr;padding-bottom:10px;border-bottom:1px solid var(--line)}}
+
+/* how it works */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:1100px){.flow{grid-template-columns:1fr}}
+.fstep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative}
+.fstep.mine{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
+.fnum{width:30px;height:30px;border-radius:50%;background:var(--gs);color:var(--g);display:grid;place-items:center;font-weight:700}
+.fstep.mine .fnum{background:var(--g);color:var(--gi)}
+.fwho{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);font-weight:600}
+.fwho i{font-size:16px}
+.fbody h3{font-size:15px;margin:2px 0 4px}.fbody p{margin:0 0 10px;color:var(--mut);font-size:13.5px}
+@media(max-width:1100px){.fstep{flex-direction:row;align-items:flex-start}}
+.try{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:10px}
+.try b{display:block}.try span{color:var(--mut);font-size:13.5px}
+.rule{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.rule:first-child{border-top:0;padding-top:0}
+.rule i{font-size:20px;color:var(--g);flex:none;margin-top:2px}.rule b{display:block}.rule p{margin:2px 0 0;color:var(--mut);font-size:13.5px}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.setup a{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.setup a i{font-size:22px;color:var(--mut)}.setup a.done i{color:var(--g)}
+.setup a small{display:block;color:var(--mut);font-size:12.5px}

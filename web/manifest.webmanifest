@@ -3,7 +3,7 @@
   "short_name": "RHDB",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f5f6f5",
-  "theme_color": "#15803d",
+  "background_color": "#f3f7f9",
+  "theme_color": "#0f766e",
   "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }
